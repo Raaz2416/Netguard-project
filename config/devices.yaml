@@ -1,0 +1,81 @@
+# Simulated Device Inventory (10 devices)
+devices:
+  - hostname: "core-router-01"
+    ip_address: "192.168.1.1"
+    device_type: "cisco_ios"
+    vendor: "cisco"
+    platform: "ios"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "core-router-02"
+    ip_address: "192.168.1.2"
+    device_type: "cisco_ios"
+    vendor: "cisco"
+    platform: "ios"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "dist-switch-01"
+    ip_address: "192.168.1.11"
+    device_type: "cisco_ios"
+    vendor: "cisco"
+    platform: "ios"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "dist-switch-02"
+    ip_address: "192.168.1.12"
+    device_type: "cisco_ios"
+    vendor: "cisco"
+    platform: "ios"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "access-switch-01"
+    ip_address: "192.168.1.21"
+    device_type: "cisco_ios"
+    vendor: "cisco"
+    platform: "ios"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "access-switch-02"
+    ip_address: "192.168.1.22"
+    device_type: "cisco_ios"
+    vendor: "cisco"
+    platform: "ios"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "wan-edge-01"
+    ip_address: "192.168.1.31"
+    device_type: "cisco_ios"
+    vendor: "cisco"
+    platform: "ios"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "wan-edge-02"
+    ip_address: "192.168.1.32"
+    device_type: "juniper_junos"
+    vendor: "juniper"
+    platform: "junos"
+    ssh_port: 22
+    username: "netops"
+
+  - hostname: "dc-spine-01"
+    ip_address: "192.168.1.41"
+    device_type: "arista_eos"
+    vendor: "arista"
+    platform: "eos"
+    ssh_port: 22
+    username: "admin"
+
+  - hostname: "dc-leaf-01"
+    ip_address: "192.168.1.42"
+    device_type: "cisco_nxos"
+    vendor: "cisco"
+    platform: "nxos"
+    ssh_port: 22
+    username: "admin"

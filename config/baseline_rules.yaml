@@ -1,0 +1,37 @@
+# NetGuard Baseline Configuration Rules
+critical_routes:
+  - network: "0.0.0.0"
+    prefix_len: 0
+    description: "Default route must always be present"
+  - network: "10.0.0.0"
+    prefix_len: 8
+    description: "RFC1918 summary route"
+
+management:
+  acl_name: "MANAGEMENT-ACCESS"
+  allowed_sources:
+    - "10.100.0.0/24"
+  ssh_vty_lines: [0, 4]
+
+required_vlans:
+  - id: 1
+    name: "default"
+  - id: 100
+    name: "management"
+  - id: 200
+    name: "servers"
+  - id: 300
+    name: "users"
+
+security_policies:
+  - name: "no-permit-any-any"
+    description: "No ACL should permit all traffic"
+    severity: "critical"
+  - name: "require-mgmt-acl"
+    description: "VTY lines must have ACL applied"
+    severity: "high"
+
+interface_naming:
+  loopback_pattern: "^Loopback[0-9]+$"
+  require_description: true
+  min_description_length: 10

@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://netguard:netguard@postgres:5432/netguard
+      - DATABASE_URL_SYNC=postgresql://netguard:netguard@postgres:5432/netguard
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - netguard_net
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: netguard
+      POSTGRES_USER: netguard
+      POSTGRES_PASSWORD: netguard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netguard -d netguard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - netguard_net
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - netguard_net
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  netguard_net:
+    driver: bridge
